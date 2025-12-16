@@ -1,0 +1,45 @@
+<h2>Reactive form practice</h2>
+
+<form [formGroup]="reactiveform" (ngSubmit)="submitform()">
+
+<div>
+    <label>Name:</label>
+    <input type="name" formControlName="name">
+    <div class="errors" *ngIf = "reactiveform.get('name')?.touched  && reactiveform.get('name')?.invalid">
+      <div *ngIf = "reactiveform.get('name')?.errors?.['required']">Name required</div>
+    </div>
+
+</div>
+  
+    
+   <div>
+        <label>Email:</label>
+    <input type="email" formControlName="email">
+    <div class="errors" *ngIf = "reactiveform.get('email')?.touched  && reactiveform.get('email')?.invalid">
+      <div *ngIf = "reactiveform.get('email')?.errors?.['required']">Email required</div>
+      <div *ngIf = "reactiveform.get('email')?.errors?.['required']">Invalid Email</div>
+    </div>
+
+   </div> 
+
+<div>
+    <label>
+      <input type="checkbox" formControlName="enablepassword">enablepassword
+    </label>
+</div>
+
+
+    <div *ngIf = "showpasswordfield">
+      <label>Password:</label>
+      <input type="password" formControlName="password">
+      <div class="errors" *ngIf = "reactiveform.get('password')?.touched  && reactiveform.get('password')?.invalid">
+        <div *ngIf = "reactiveform.get('password')?.errors?.['required']">password required</div>
+        <div *ngIf = "reactiveform.get('password')?.errors?.['minlength']">Minimum 6 chars</div>
+      </div>
+    </div>
+
+
+    <button>submit</button>
+
+
+</form>
